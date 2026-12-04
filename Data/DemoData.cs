@@ -1,66 +1,61 @@
-using CampusDirectory.Api.Models;
-using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace CampusDirectory.Api.Data;
 
 internal static class DemoData
 {
-    // Seed the schema once. Deleting a sample through the API stays effective on restart.
-    internal static void Seed(DbContext database, bool schemaCreated)
+    internal static void AddTo(MigrationBuilder migrationBuilder)
     {
-        if (!schemaCreated)
-        {
-            return;
-        }
+        migrationBuilder.InsertData(
+            table: "BreakfastFoods",
+            columns: new[] { "Id", "Name", "Category", "PrepMinutes", "IsVegetarian" },
+            values: new object[,]
+            {
+                { 1, "Greek yogurt parfait", "Yogurt", 5, true },
+                { 2, "Blueberry oatmeal", "Oats", 10, true },
+                { 3, "Bacon and egg sandwich", "Sandwich", 15, false },
+                { 4, "Avocado toast", "Toast", 8, true },
+                { 5, "Banana pancakes", "Pancakes", 20, true },
+                { 6, "Sausage biscuit", "Sandwich", 12, false },
+            });
 
-        AddSamples(database);
-        database.SaveChanges();
-    }
+        migrationBuilder.InsertData(
+            table: "CampusClubs",
+            columns: new[] { "Id", "Name", "Category", "MeetingLocation", "IsAcceptingMembers" },
+            values: new object[,]
+            {
+                { 1, "Robotics Club", "Technology", "Engineering Lab", true },
+                { 2, "Photography Club", "Arts", "Media Studio", true },
+                { 3, "Campus Garden", "Service", "South Green", true },
+                { 4, "Debate Society", "Academic", "Library Room 210", false },
+                { 5, "Running Club", "Fitness", "Recreation Center", true },
+                { 6, "Game Design Club", "Technology", "Innovation Lab", true },
+            });
 
-    internal static async Task SeedAsync(
-        DbContext database, bool schemaCreated, CancellationToken cancellationToken)
-    {
-        if (!schemaCreated)
-        {
-            return;
-        }
+        migrationBuilder.InsertData(
+            table: "Hobbies",
+            columns: new[] { "Id", "Name", "Category", "HoursPerWeek", "IsIndoor" },
+            values: new object[,]
+            {
+                { 1, "Photography", "Creative", 4, false },
+                { 2, "Chess", "Games", 3, true },
+                { 3, "Hiking", "Outdoors", 5, false },
+                { 4, "Woodworking", "Craft", 2, true },
+                { 5, "Gaming", "Games", 4, true },
+                { 6, "Cycling", "Fitness", 6, false },
+            });
 
-        AddSamples(database);
-        await database.SaveChangesAsync(cancellationToken);
-    }
-
-    private static void AddSamples(DbContext database)
-    {
-        database.AddRange(
-            new TeamMember { FullName = "Alex Rivera", Birthdate = new(2006, 4, 12), CollegeProgram = "Information Technology", YearInProgram = YearInProgram.Freshman },
-            new TeamMember { FullName = "Jordan Lee", Birthdate = new(2005, 8, 21), CollegeProgram = "Computer Science", YearInProgram = YearInProgram.Sophomore },
-            new TeamMember { FullName = "Sam Patel", Birthdate = new(2005, 1, 8), CollegeProgram = "Digital Media", YearInProgram = YearInProgram.Junior },
-            new TeamMember { FullName = "Casey Morgan", Birthdate = new(2004, 10, 3), CollegeProgram = "Cybersecurity", YearInProgram = YearInProgram.Senior },
-            new TeamMember { FullName = "Taylor Brooks", Birthdate = new(2005, 7, 24), CollegeProgram = "Business Analytics", YearInProgram = YearInProgram.Sophomore },
-            new TeamMember { FullName = "Jamie Chen", Birthdate = new(2003, 9, 15), CollegeProgram = "Information Systems", YearInProgram = YearInProgram.Graduate });
-
-        database.AddRange(
-            new Hobby { Name = "Photography", Category = "Creative", HoursPerWeek = 4, IsIndoor = false },
-            new Hobby { Name = "Chess", Category = "Games", HoursPerWeek = 3, IsIndoor = true },
-            new Hobby { Name = "Hiking", Category = "Outdoors", HoursPerWeek = 5, IsIndoor = false },
-            new Hobby { Name = "Woodworking", Category = "Craft", HoursPerWeek = 2, IsIndoor = true },
-            new Hobby { Name = "Gaming", Category = "Games", HoursPerWeek = 4, IsIndoor = true },
-            new Hobby { Name = "Cycling", Category = "Fitness", HoursPerWeek = 6, IsIndoor = false });
-
-        database.AddRange(
-            new BreakfastFood { Name = "Greek yogurt parfait", Category = "Yogurt", PrepMinutes = 5, IsVegetarian = true },
-            new BreakfastFood { Name = "Blueberry oatmeal", Category = "Oats", PrepMinutes = 10, IsVegetarian = true },
-            new BreakfastFood { Name = "Bacon and egg sandwich", Category = "Sandwich", PrepMinutes = 15, IsVegetarian = false },
-            new BreakfastFood { Name = "Avocado toast", Category = "Toast", PrepMinutes = 8, IsVegetarian = true },
-            new BreakfastFood { Name = "Banana pancakes", Category = "Pancakes", PrepMinutes = 20, IsVegetarian = true },
-            new BreakfastFood { Name = "Sausage biscuit", Category = "Sandwich", PrepMinutes = 12, IsVegetarian = false });
-
-        database.AddRange(
-            new CampusClub { Name = "Robotics Club", Category = "Technology", MeetingLocation = "Engineering Lab", IsAcceptingMembers = true },
-            new CampusClub { Name = "Photography Club", Category = "Arts", MeetingLocation = "Media Studio", IsAcceptingMembers = true },
-            new CampusClub { Name = "Campus Garden", Category = "Service", MeetingLocation = "South Green", IsAcceptingMembers = true },
-            new CampusClub { Name = "Debate Society", Category = "Academic", MeetingLocation = "Library Room 210", IsAcceptingMembers = false },
-            new CampusClub { Name = "Running Club", Category = "Fitness", MeetingLocation = "Recreation Center", IsAcceptingMembers = true },
-            new CampusClub { Name = "Game Design Club", Category = "Technology", MeetingLocation = "Innovation Lab", IsAcceptingMembers = true });
+        migrationBuilder.InsertData(
+            table: "TeamMembers",
+            columns: new[] { "Id", "FullName", "Birthdate", "CollegeProgram", "YearInProgram" },
+            values: new object[,]
+            {
+                { 1, "Alex Rivera", new DateTime(2006, 4, 12), "Information Technology", "Freshman" },
+                { 2, "Jordan Lee", new DateTime(2005, 8, 21), "Computer Science", "Sophomore" },
+                { 3, "Sam Patel", new DateTime(2005, 1, 8), "Digital Media", "Junior" },
+                { 4, "Casey Morgan", new DateTime(2004, 10, 3), "Cybersecurity", "Senior" },
+                { 5, "Taylor Brooks", new DateTime(2005, 7, 24), "Business Analytics", "Sophomore" },
+                { 6, "Jamie Chen", new DateTime(2003, 9, 15), "Information Systems", "Graduate" },
+            });
     }
 }
