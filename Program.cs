@@ -11,10 +11,7 @@ builder.Services.AddControllers().AddJsonOptions(options =>
     options.JsonSerializerOptions.Converters.Add(
         new JsonStringEnumConverter(allowIntegerValues: false));
 });
-builder.Services.AddDbContext<CampusDirectoryContext>(options => options
-    .UseSqlite(connectionString)
-    .UseSeeding(DemoData.Seed)
-    .UseAsyncSeeding(DemoData.SeedAsync));
+builder.Services.AddDbContext<CampusDirectoryContext>(options => options.UseSqlite(connectionString));
 builder.Services.AddOpenApiDocument(settings =>
 {
     settings.Title = "Campus Directory API";
@@ -26,7 +23,7 @@ var app = builder.Build();
 await using (var scope = app.Services.CreateAsyncScope())
 {
     var database = scope.ServiceProvider.GetRequiredService<CampusDirectoryContext>();
-    await database.Database.EnsureCreatedAsync();
+    await database.Database.MigrateAsync();
 }
 
 if (app.Environment.IsDevelopment())
