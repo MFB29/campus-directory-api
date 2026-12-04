@@ -1,6 +1,6 @@
 # Campus Directory API
 
-An ASP.NET Core Web API targeting .NET 10 LTS. Entity Framework Core creates the SQLite schema from the C# models. The SQLite database file is created on the first run and persists across restarts. The four tables are independent.
+An ASP.NET Core Web API targeting .NET 10 LTS. Entity Framework Core applies the checked-in migration from the `Migrations` folder to create the SQLite schema. The four tables are independent.
 
 ## Run locally
 
@@ -13,7 +13,7 @@ dotnet run
 
 Open [NSwag Swagger UI](http://localhost:5096/swagger). The OpenAPI document is at [/swagger/v1/swagger.json](http://localhost:5096/swagger/v1/swagger.json). Both are enabled with the default Development launch profile.
 
-The app creates `campus-directory.db` and adds six fictional rows to each table on first run. Each GET returns a maximum of five rows when the ID is omitted or zero. To run with a separate database, override the `ConnectionStrings__CampusDirectory` environment variable with `Data Source=/path/to/demo.db`. The schema is created by EF Core `EnsureCreatedAsync`, so a model change requires a new demo database.
+On startup, EF Core applies any pending migrations to `campus-directory-migrations.db`. The initial migration creates all four tables and seeds six fictional rows in each table. The database persists across restarts. Each GET returns a maximum of five rows when the ID is omitted or zero. To run with a separate database, override the `ConnectionStrings__CampusDirectory` environment variable with `Data Source=/path/to/demo.db`.
 
 ## Tables and routes
 
